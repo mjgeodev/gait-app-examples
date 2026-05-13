@@ -1,0 +1,22 @@
+{
+  "title": "GeoAgent",
+  "version": "0.1",
+  "llm_model_name": "azure/gpt-4.1",
+  "emb_model_name": "multi-qa-mpnet-base-cos-v1",
+  "crs_inp": "EPSG:4326",
+  "crs_out": "EPSG:4326",
+  "geometry": "geometry",
+  "objectid": "OBJECTID",
+  "num_fel0": 5,
+  "num_fel1": 5,
+  "num_fel2": 5,
+  "disable_auth": true,
+  "auth_portals": [
+    {"portal_url": "https://mydomain.com/portal", "group_id": "abc123"},
+    {"portal_url": "https://www.arcgis.com", "group_id": null}
+  ],
+  "feedback_provider": "sqlite",
+  "feedback_kwargs": {
+    "db_url": "sqlite+aiosqlite:///feedback.db"
+  }
+}

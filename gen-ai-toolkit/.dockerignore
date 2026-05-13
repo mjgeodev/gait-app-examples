@@ -1,0 +1,74 @@
+# Python cache and artifacts
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/*.so
+**/*.egg
+**/*.egg-info
+gen_ai_toolkit.egg-info
+
+# OS files
+**/.DS_Store
+**/Thumbs.db
+
+# IDE and editor files
+.claude
+.idea
+.vscode
+.zed
+.ropeproject
+.ipynb_checkpoints
+.aider.tags.cache.v4
+
+# Virtual environments
+.venv
+venv
+env
+
+# Git and version control
+.git
+.gitignore
+.github
+.gitattributes
+
+# Documentation and examples
+*.md
+!**/SKILL.md
+docs
+notebooks
+examples
+media
+chainlit
+skills_template
+
+# Test files
+tests
+**/*_test.py
+**/test_*.py
+pytest.ini
+.pytest_cache
+
+# Build artifacts
+build
+temp
+src
+out
+# Note: dist/ is needed for Docker build to access wheel files via --mount=type=bind
+
+# Development tools
+toolboxes
+install-arcgis-35.bat
+install-arcgis-36.bat
+package.py
+*.sh
+
+# FastAPI specific exclusions
+fastapi/.env_sample
+fastapi/settings_sample.json
+fastapi/main_mcp.py
+fastapi/*.md
+fastapi/nohup.out
+fastapi/*.log
+fastapi/package-lock.json
+fastapi/*/node_modules

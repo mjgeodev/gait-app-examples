@@ -1,0 +1,196 @@
+.skill-editor {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.back-button {
+  background: transparent;
+  color: #7ee8fa;
+  border: 1.5px solid #7ee8fa;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.back-button:hover {
+  background: rgba(126, 232, 250, 0.1);
+}
+
+.skill-editor h2 {
+  color: #7ee8fa;
+  margin: 0;
+}
+
+.skill-editor h3 {
+  color: #7ee8fa;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.skill-editor form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.metadata-section {
+  background: rgba(30, 40, 60, 0.35);
+  border: 1.5px solid #7ee8fa;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.key-value-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.key-value-pair {
+  display: grid;
+  grid-template-columns: 1fr 3fr 38px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.key-input,
+.value-input {
+  padding: 8px 12px;
+  background: rgba(30, 40, 60, 0.85);
+  color: #b8f4ff;
+  border: 1.5px solid #7ee8fa;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.key-input:disabled {
+  background: rgba(30, 40, 60, 0.5);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.remove-button {
+  background: transparent;
+  color: #ff6b6b;
+  border: 1.5px solid #ff6b6b;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.remove-button:hover {
+  background: #ff6b6b;
+  color: #181c24;
+}
+
+.add-button {
+  background: transparent;
+  color: #7ee8fa;
+  border: 1.5px solid #7ee8fa;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+.add-button:hover {
+  background: rgba(126, 232, 250, 0.1);
+}
+
+.markdown-section {
+  background: rgba(30, 40, 60, 0.35);
+  border: 1.5px solid #7ee8fa;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.markdown-textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(30, 40, 60, 0.85);
+  color: #b8f4ff;
+  border: 1.5px solid #7ee8fa;
+  border-radius: 8px;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 400px;
+  
+  /* Custom scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: #7ee8fa rgba(30, 40, 60, 0.85);
+}
+
+/* WebKit browsers (Chrome, Safari, Edge) */
+.markdown-textarea::-webkit-scrollbar {
+  width: 10px;
+}
+
+.markdown-textarea::-webkit-scrollbar-track {
+  background: rgba(30, 40, 60, 0.85);
+  border-radius: 4px;
+}
+
+.markdown-textarea::-webkit-scrollbar-thumb {
+  background: #7ee8fa;
+  border-radius: 4px;
+}
+
+.markdown-textarea::-webkit-scrollbar-thumb:hover {
+  background: #b8f4ff;
+}
+
+.markdown-textarea:focus {
+  outline: none;
+  border-color: #b8f4ff;
+  box-shadow: 0 0 0 2px rgba(126, 232, 250, 0.2);
+}
+
+.save-button {
+  background: #7ee8fa;
+  color: #181c24;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: flex-start;
+  font-size: 1rem;
+}
+
+.save-button:hover {
+  background: #b8f4ff;
+  box-shadow: 0 4px 12px rgba(126, 232, 250, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .key-value-pair {
+    grid-template-columns: 1fr;
+  }
+  
+  .remove-button {
+    justify-self: flex-start;
+  }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GenAI Toolkit</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/dark/main.css"/>
+    <link rel="stylesheet" href="index.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js"
+            integrity="sha384-nP0T8z0VVyMGqNvrIaKFzKlHouITOuST0aLQVKhI0yxShB1PElbUJcGHwt1NlKv"
+            crossorigin="anonymous"></script>
+    <script src="https://js.arcgis.com/4.33/"></script>
+    <script src="index.js"></script>
+</head>
+<body>
+<div class="idris-app-container">
+    <div id="chatHeader" class="header">
+        <img src="genaitoolkitlogo.svg" alt="GenAI Toolkit Logo" class="header-logo">
+        <span id="chatTitle">Welcome to GAIT</span>
+    </div>
+    <div class="map-container rounded-component">
+        <div id="chatMap"></div>
+    </div>
+    <div class="chat-container rounded-component">
+        <div class="chat-log" id="chatLog"></div>
+    </div>
+    <div id="chatFooter" class="input-container">
+        <div class="input-speech-container speechRecognitionInactive" id="input-speech-btn">
+            <div id="speechIcon"></div>
+        </div>
+        <label for="chatInput"></label>
+        <input id="chatInput" type="text" placeholder="Ask me a question about your data..."/>
+        <div class="input-icon-container" id="sendChatIcon"></div>
+    </div>
+</div>
+</body>
+</html>

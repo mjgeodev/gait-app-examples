@@ -1,0 +1,133 @@
+{
+  "nodes": [
+    {
+      "name": "ChatRouter",
+      "cls_path": "gait.chat.chat_router.ChatRouter",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "SummarizeWithinJSON",
+      "cls_path": "gait.summ_within.summ_within_agent.SummarizeWithinJSON",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatEnd",
+      "cls_path": "gait.chat.chat_end.ChatEnd",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "SummaryStatisticJSON",
+      "cls_path": "gait.summ_stat.summ_stat_agent.SummaryStatisticJSON",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatNode0",
+      "cls_path": "gait.chat.chat_node0.ChatNode0",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatNode2",
+      "cls_path": "gait.chat.chat_node2.ChatNode2",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatNodeFEL2",
+      "cls_path": "gait.chat.chat_node_fel2.ChatNodeFEL2",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatNode1",
+      "cls_path": "gait.chat.chat_node1.ChatNode1",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatNodeFEL1",
+      "cls_path": "gait.chat.chat_node_fel1.ChatNodeFEL1",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "ChatAgent",
+      "cls_path": "gait.chat.chat_agent.ChatAgent",
+      "param": {},
+      "whl_path": null
+    }
+  ],
+  "edges": [
+    {
+      "orig": "ChatRouter",
+      "dest": "ChatAgent",
+      "action": null
+    },
+    {
+      "orig": "ChatRouter",
+      "dest": "ChatNode0",
+      "action": "fel"
+    },
+    {
+      "orig": "ChatRouter",
+      "dest": "SummaryStatisticJSON",
+      "action": "summary"
+    },
+    {
+      "orig": "ChatRouter",
+      "dest": "SummarizeWithinJSON",
+      "action": "within"
+    },
+    {
+      "orig": "SummarizeWithinJSON",
+      "dest": "ChatEnd",
+      "action": null
+    },
+    {
+      "orig": "SummaryStatisticJSON",
+      "dest": "ChatEnd",
+      "action": null
+    },
+    {
+      "orig": "ChatNode0",
+      "dest": "ChatNode1",
+      "action": "fel1"
+    },
+    {
+      "orig": "ChatNode0",
+      "dest": "ChatNode2",
+      "action": "fel2"
+    },
+    {
+      "orig": "ChatNode2",
+      "dest": "ChatNodeFEL2",
+      "action": null
+    },
+    {
+      "orig": "ChatNodeFEL2",
+      "dest": "ChatEnd",
+      "action": null
+    },
+    {
+      "orig": "ChatNode1",
+      "dest": "ChatNodeFEL1",
+      "action": null
+    },
+    {
+      "orig": "ChatNodeFEL1",
+      "dest": "ChatEnd",
+      "action": null
+    },
+    {
+      "orig": "ChatAgent",
+      "dest": "ChatEnd",
+      "action": null
+    }
+  ],
+  "param": {},
+  "start": "ChatRouter"
+}

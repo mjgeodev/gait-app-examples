@@ -1,0 +1,141 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2c3443 0%, rgba(30, 40, 60, 0.35) 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: #181C24;
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.login-header h1 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.login-header p {
+  color: #ccc;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.sign-in-button {
+  background: #0079c1;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.sign-in-button:hover:not(:disabled) {
+  background: #00619b;
+}
+
+.sign-in-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: rgba(204, 51, 51, 0.15);
+  border: 1px solid rgba(204, 51, 51, 0.4);
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.error-message p {
+  color: #f88;
+  margin: 0;
+  font-size: 14px;
+}
+
+.login-info {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.login-info p {
+  color: #b5b5b5;
+  font-size: 14px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.login-info a {
+  color: #0079c1;
+  text-decoration: none;
+}
+
+.login-info a:hover {
+  text-decoration: underline;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 20px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0079c1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.portal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portal-list-label {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.portal-button {
+  background: transparent;
+  color: #7ec4f0;
+  border: 1px solid #0079c1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.portal-button:hover:not(:disabled) {
+  background: #0079c1;
+  color: #fff;
+}
+
+.portal-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

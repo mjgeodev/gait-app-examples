@@ -1,0 +1,282 @@
+name: Build and Compile Gait Package
+
+on:
+  push:
+    branches:
+      - main
+  release:
+    types: [ created ]
+  workflow_dispatch:  # Allows manual triggering
+
+jobs:
+  build-ubuntu:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.build-linux.outputs.artifact_name }}
+      artifact_path: ${{ steps.build-linux.outputs.artifact_path }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'  # Specify your Python version
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install nuitka ordered-set hatchling build typer
+
+      - name: Run package script
+        id: build-linux
+        env:
+          PYTHONPATH: src
+        run: |
+          python src/gait/scripts/package.py -O linux
+
+      - name: Upload output file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build-linux.outputs.artifact_name }}
+          path: ${{ steps.build-linux.outputs.artifact_path }}
+
+  build-windows-pro36:
+    runs-on: windows-latest
+    outputs:
+      artifact_name: ${{ steps.build-windows-pro36.outputs.artifact_name }}
+      artifact_path: ${{ steps.build-windows-pro36.outputs.artifact_path }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'  # Specify your Python version
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install nuitka ordered-set hatchling build typer
+
+      - name: Run package script
+        id: build-windows-pro36
+        env:
+          PYTHONPATH: src
+        run: |
+          python src/gait/scripts/package.py -O windows -P 3.6
+
+      - name: Upload output file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build-windows-pro36.outputs.artifact_name }}
+          path: ${{ steps.build-windows-pro36.outputs.artifact_path }}
+
+  build-windows-pro35:
+    runs-on: windows-latest
+    outputs:
+      artifact_name: ${{ steps.build-windows-pro35.outputs.artifact_name }}
+      artifact_path: ${{ steps.build-windows-pro35.outputs.artifact_path }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'  # Specify your Python version
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install nuitka ordered-set hatchling build typer
+
+      - name: Run package script
+        id: build-windows-pro35
+        env:
+          PYTHONPATH: src
+        run: |
+          python src/gait/scripts/package.py -O windows -P 3.5
+
+      - name: Upload output file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build-windows-pro35.outputs.artifact_name }}
+          path: ${{ steps.build-windows-pro35.outputs.artifact_path }}
+
+  build-macOS:
+    runs-on: macos-latest
+    outputs:
+      artifact_name: ${{ steps.build-macOS.outputs.artifact_name }}
+      artifact_path: ${{ steps.build-macOS.outputs.artifact_path }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'  # Specify your Python version
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install nuitka ordered-set hatchling build typer
+
+      - name: Run package script
+        id: build-macOS
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '11.0'
+          PYTHONPATH: src
+        run: |
+          python src/gait/scripts/package.py -O macOS
+
+      - name: Upload output file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build-macOS.outputs.artifact_name }}
+          path: ${{ steps.build-macOS.outputs.artifact_path }}
+
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    needs: build-ubuntu
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-ubuntu.outputs.artifact_name }}
+          path: dist/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Unzip artifact
+        run: unzip dist/*.zip -d package/
+
+      - name: Create venv and install
+        run: |
+          uv venv .venv
+          source .venv/bin/activate
+          uv pip install package/wheel/*.whl -r package/requirements.txt
+
+      - name: Run diagnose import
+        run: |
+          source .venv/bin/activate
+          python package/examples/00_diagnose_import.py
+
+  test-windows-pro36:
+    runs-on: windows-latest
+    needs: build-windows-pro36
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-windows-pro36.outputs.artifact_name }}
+          path: dist/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Unzip artifact
+        shell: pwsh
+        run: Expand-Archive -Path dist\*.zip -DestinationPath package\ -Force
+
+      - name: Create venv and install
+        shell: pwsh
+        run: |
+          uv venv .venv
+          .venv\Scripts\Activate.ps1
+          uv pip install (Get-Item package\wheel\*.whl).FullName -r package\requirements.txt
+
+      - name: Run diagnose import
+        shell: pwsh
+        run: |
+          .venv\Scripts\Activate.ps1
+          python package\examples\00_diagnose_import.py
+
+  test-windows-pro35:
+    runs-on: windows-latest
+    needs: build-windows-pro35
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-windows-pro35.outputs.artifact_name }}
+          path: dist/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Unzip artifact
+        shell: pwsh
+        run: Expand-Archive -Path dist\*.zip -DestinationPath package\ -Force
+
+      - name: Create venv and install
+        shell: pwsh
+        run: |
+          uv venv .venv
+          .venv\Scripts\Activate.ps1
+          uv pip install (Get-Item package\wheel\*.whl).FullName -r package\requirements.txt
+
+      - name: Run diagnose import
+        shell: pwsh
+        run: |
+          .venv\Scripts\Activate.ps1
+          python package\examples\00_diagnose_import.py
+
+  test-macOS:
+    runs-on: macos-latest
+    needs: build-macOS
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-macOS.outputs.artifact_name }}
+          path: dist/
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Unzip artifact
+        run: unzip dist/*.zip -d package/
+
+      - name: Create venv and install
+        run: |
+          uv venv .venv
+          source .venv/bin/activate
+          uv pip install package/wheel/*.whl -r package/requirements.txt
+
+      - name: Run diagnose import
+        run: |
+          source .venv/bin/activate
+          python package/examples/00_diagnose_import.py
+

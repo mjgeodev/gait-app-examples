@@ -1,0 +1,22 @@
+[project]
+name = "baronweather"
+description = "Generative AI Toolkit Baron agent"
+# Hatchling will dynamically set the project version by reading
+# the value of __version__ in the src/__init__.py file.
+dynamic = ["version"]
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["baronweather"]
+
+[project.urls]
+"Homepage" = "https://github.com/EsriPS/gen-ai-toolkit"
+"Bug Tracker" = "https://github.com/EsriPS/gen-ai-toolkit/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "baronweather/__init__.py"

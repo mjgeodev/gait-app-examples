@@ -1,0 +1,49 @@
+# ── Esri License Files ────────────────────────────────────
+*.lic
+
+# ── Secrets & Environment ────────────────────────────────
+.env
+.env.*
+!.env_sample
+!.env.example
+
+# ── Python Artifacts ─────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environments ─────────────────────────────────
+.venv/
+.venv*/
+venv/
+env/
+
+# ── IDE & Editor ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS Files ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Jupyter ──────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Databases ────────────────────────────────────────────
+*.db
+
+# ── URL Shortcuts ────────────────────────────────────────
+*.url
+
+# ── Misc ─────────────────────────────────────────────────
+*.zip
+*.log
+token.txt

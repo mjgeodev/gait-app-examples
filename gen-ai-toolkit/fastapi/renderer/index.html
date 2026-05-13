@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArcGIS GeoJSON Renderer Tester</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Avenir Next", Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        #mapDiv {
+            flex: 1;
+            min-height: 60vh;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-top: 2px solid #0079c1;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="url"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="url"]:focus {
+            outline: none;
+            border-color: #0079c1;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #0079c1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button {
+            background: #0079c1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background: #005a87;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-left: 15px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .example-renderers {
+            margin-top: 10px;
+        }
+
+        .example-button {
+            background: #6c757d;
+            font-size: 12px;
+            padding: 6px 12px;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        .example-button:hover {
+            background: #545b62;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="mapDiv"></div>
+
+    <div class="controls">
+        <div class="form-group">
+            <label for="geojsonUrl">GeoJSON URL:</label>
+            <input type="url" id="geojsonUrl" placeholder="Enter GeoJSON URL or use generator below"/>
+        </div>
+
+        <div class="form-group">
+            <label for="featureCount">Generate Test Data:</label>
+            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
+                <select id="geometryType" style="padding: 8px; border: 2px solid #ddd; border-radius: 4px;">
+                    <option value="points">Points</option>
+                    <option value="lines">Lines</option>
+                    <option value="polygons">Polygons</option>
+                </select>
+                <input type="number" id="featureCount" value="100" min="1" max="1000"
+                       style="width: 80px; padding: 8px; border: 2px solid #ddd; border-radius: 4px;"/>
+                <button type="button" id="generateBtn" style="background: #28a745;">Generate from Map Extent</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="rendererJson">Renderer JSON:</label>
+            <textarea id="rendererJson" placeholder="Enter renderer JSON configuration..."></textarea>
+            <div class="example-renderers">
+                <button type="button" class="example-button" id="simpleBtn">Simple</button>
+                <button type="button" class="example-button" id="uniqueBtn">Unique Value</button>
+                <button type="button" class="example-button" id="classBreaksBtn">Class Breaks</button>
+                <button type="button" class="example-button" id="heatmapBtn">Heatmap</button>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="applyButton">Apply Renderer</button>
+            <button id="clearButton">Clear Layer</button>
+            <div id="status" class="status" style="display: none;"></div>
+        </div>
+    </div>
+</div>
+<!--
+<script src="https://js.arcgis.com/4.33/"></script>
+-->
+<script type="module">
+    import Map from "https://js.arcgis.com/4.33/@arcgis/core/Map.js";
+    import MapView from "https://js.arcgis.com/4.33/@arcgis/core/views/MapView.js";
+    import GeoJSONLayer from "https://js.arcgis.com/4.33/@arcgis/core/layers/GeoJSONLayer.js";
+    import * as webMercatorUtils from "https://js.arcgis.com/4.33/@arcgis/core/geometry/support/webMercatorUtils.js";
+
+    let currentLayer;
+
+    // Initialize map
+    const map = new Map({
+        basemap: "streets-navigation-vector"
+    });
+
+    const view = new MapView({
+        container: "mapDiv",
+        map: map,
+        center: [-118.2437, 34.0522], // Los Angeles
+        zoom: 10
+    });
+
+    // Elements
+    const urlInput = document.getElementById("geojsonUrl");
+    const rendererTextarea = document.getElementById("rendererJson");
+    const applyButton = document.getElementById("applyButton");
+    const statusDiv = document.getElementById("status");
+
+    // Add event listeners
+    urlInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            loadGeoJSONLayer();
+        }
+        return false;
+    });
+
+    // Generate test data from localhost API
+    function generateTestData() {
+        const geometryType = document.getElementById("geometryType").value;
+        const count = document.getElementById("featureCount").value;
+
+        // Get current map extent
+        const extent = view.extent;
+        const extent84 = webMercatorUtils.webMercatorToGeographic(extent);
+        const bbox = `${extent84.xmin},${extent84.ymin},${extent84.xmax},${extent84.ymax}`;
+        // const bbox = `${extent.xmin},${extent.ymin},${extent.xmax},${extent.ymax}`;
+
+        // Construct API URL
+        const apiUrl = `http://localhost:8000/geojson?geometry_type=${geometryType}&count=${count}&bbox=${bbox}`;
+
+        // Update URL input and load the data
+        urlInput.value = apiUrl;
+        loadGeoJSONLayer();
+    }
+
+    document.getElementById("applyButton").addEventListener("click", applyRenderer);
+    document.getElementById("clearButton").addEventListener("click", clearLayer);
+    document.getElementById("generateBtn").addEventListener("click", generateTestData);
+
+    // Add event listeners for example renderer buttons
+    document.getElementById("simpleBtn").addEventListener("click", loadSimpleRenderer);
+    document.getElementById("uniqueBtn").addEventListener("click", loadUniqueValueRenderer);
+    document.getElementById("classBreaksBtn").addEventListener("click", loadClassBreaksRenderer);
+    document.getElementById("heatmapBtn").addEventListener("click", loadHeatmapRenderer);
+
+    // Status display functions
+    function showStatus(message, type) {
+        statusDiv.textContent = message;
+        statusDiv.className = `status ${type}`;
+        statusDiv.style.display = "block";
+
+        if (type === "success") {
+            setTimeout(() => {
+                statusDiv.style.display = "none";
+            }, 3000);
+        }
+    }
+
+    function hideStatus() {
+        statusDiv.style.display = "none";
+    }
+
+    // Load GeoJSON layer
+    function loadGeoJSONLayer() {
+        const url = urlInput.value.trim();
+        if (!url) {
+            showStatus("Please enter a GeoJSON URL", "error");
+            return;
+        }
+        showStatus("Loading GeoJSON...", "loading");
+        // Remove existing layer
+        if (currentLayer) {
+            map.remove(currentLayer);
+        }
+        // Create new GeoJSON layer
+        currentLayer = new GeoJSONLayer({
+            url: url,
+            title: "GeoJSON Layer"
+        });
+        currentLayer.when(() => {
+            view.goTo(currentLayer.fullExtent);
+            showStatus("GeoJSON loaded successfully", "success");
+        }).catch((error) => {
+            console.error("Error loading GeoJSON:", error);
+            showStatus("Error loading GeoJSON: " + error.message, "error");
+        });
+        map.add(currentLayer);
+    }
+
+    // Apply renderer
+    function applyRenderer() {
+        if (!currentLayer) {
+            showStatus("Please load a GeoJSON layer first", "error");
+            return;
+        }
+
+        const rendererJson = rendererTextarea.value.trim();
+        if (!rendererJson) {
+            showStatus("Please enter renderer JSON", "error");
+            return;
+        }
+
+        try {
+            const rendererConfig = JSON.parse(rendererJson);
+
+            // Apply the renderer to the layer
+            currentLayer.renderer = rendererConfig;
+            showStatus("Renderer applied successfully", "success");
+
+        } catch (error) {
+            console.error("Error parsing renderer JSON:", error);
+            showStatus("Invalid JSON: " + error.message, "error");
+        }
+    }
+
+    // Clear layer
+    function clearLayer() {
+        if (currentLayer) {
+            map.remove(currentLayer);
+            currentLayer = null;
+            showStatus("Layer cleared", "success");
+        }
+    }
+
+    // Make functions available globally
+    window.loadGeoJSONLayer = loadGeoJSONLayer;
+    window.applyRenderer = applyRenderer;
+    window.clearLayer = clearLayer;
+    window.showStatus = showStatus;
+    window.hideStatus = hideStatus;
+
+    // Example renderer functions
+    function loadSimpleRenderer() {
+        const simpleRenderer = {
+            "type": "simple",
+            "symbol": {
+                "type": "simple-marker",
+                "color": [255, 0, 0, 0.8],
+                "size": 8,
+                "outline": {
+                    "color": [255, 255, 255],
+                    "width": 1
+                }
+            }
+        };
+        rendererTextarea.value = JSON.stringify(simpleRenderer, null, 2);
+    }
+
+    function loadUniqueValueRenderer() {
+        const uniqueValueRenderer = {
+            "type": "unique-value",
+            "field": "class_name",
+            "defaultSymbol": {
+                "type": "simple-marker",
+                "color": [128, 128, 128, 0.8],
+                "size": 6
+            },
+            "uniqueValueInfos": [
+                {
+                    "value": "Urban",
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [255, 0, 0, 0.8],
+                        "size": 8
+                    }
+                },
+                {
+                    "value": "Forest",
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [0, 255, 0, 0.8],
+                        "size": 8
+                    }
+                },
+                {
+                    "value": "Water",
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [0, 0, 255, 0.8],
+                        "size": 8
+                    }
+                },
+                {
+                    "value": "Agriculture",
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [255, 255, 0, 0.8],
+                        "size": 8
+                    }
+                },
+                {
+                    "value": "Industrial",
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [255, 0, 255, 0.8],
+                        "size": 8
+                    }
+                }
+            ]
+        };
+        rendererTextarea.value = JSON.stringify(uniqueValueRenderer, null, 2);
+    }
+
+    function loadClassBreaksRenderer() {
+        const classBreaksRenderer = {
+            "type": "class-breaks",
+            "field": "class_value",
+            "classBreakInfos": [
+                {
+                    "minValue": 1,
+                    "maxValue": 3,
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [255, 255, 178, 0.8],
+                        "size": 4
+                    },
+                    "label": "Low (1-3)"
+                },
+                {
+                    "minValue": 3,
+                    "maxValue": 6,
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [254, 204, 92, 0.8],
+                        "size": 6
+                    },
+                    "label": "Medium (3-6)"
+                },
+                {
+                    "minValue": 6,
+                    "maxValue": 8,
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [253, 141, 60, 0.8],
+                        "size": 8
+                    },
+                    "label": "High (6-8)"
+                },
+                {
+                    "minValue": 8,
+                    "maxValue": 10,
+                    "symbol": {
+                        "type": "simple-marker",
+                        "color": [227, 26, 28, 0.8],
+                        "size": 10
+                    },
+                    "label": "Very High (8-10)"
+                }
+            ]
+        };
+        rendererTextarea.value = JSON.stringify(classBreaksRenderer, null, 2);
+    }
+
+    function loadHeatmapRenderer() {
+        const heatmapRenderer = {
+            "type": "heatmap",
+            "colorStops": [
+                {
+                    "ratio": 0,
+                    "color": [255, 255, 255, 0]
+                },
+                {
+                    "ratio": 0.2,
+                    "color": [255, 255, 255, 0]
+                },
+                {
+                    "ratio": 0.5,
+                    "color": [255, 140, 0, 0.8]
+                },
+                {
+                    "ratio": 0.8,
+                    "color": [255, 0, 0, 0.8]
+                },
+                {
+                    "ratio": 1,
+                    "color": [128, 0, 0, 0.8]
+                }
+            ],
+            "blurRadius": 15,
+            "maxPixelIntensity": 100,
+            "minPixelIntensity": 0
+        };
+        rendererTextarea.value = JSON.stringify(heatmapRenderer, null, 2);
+    }
+
+    // Load a sample GeoJSON for testing (keep as fallback)
+    urlInput.value = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_week.geojson";
+</script>
+</body>
+</html>

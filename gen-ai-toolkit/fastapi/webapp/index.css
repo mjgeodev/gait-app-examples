@@ -1,0 +1,423 @@
+/*
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes flow {
+    to {
+        --angle: 360deg;
+    }
+}
+*/
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100%;
+    background-color: #0b1621;
+    color: #fff;
+}
+
+.idris-app-container {
+    /* Variables */
+    --idris-border-radius: 10px;
+    /* --idris-border: 3px solid #26251b; */
+    --idris-border: 3px solid white;
+    --idris-brand-color: #cdb6cd;
+    --idris-component-padding: 20px;
+    --idris-header-margin: 15px;
+    --idris-component-background-color: #1b1c26;
+    --idris-message-user-background-color: #4a90e2;
+    --idris-message-ai-background-color: darkslategray;
+    --idris-message-debug-background-color: #d83020;
+
+    --idris-table-text-color: white;
+    --idris-table-header-text-color: var(--idris-table-text-color);
+    --idris-table-header-background-color: #2e3a3f;
+    --idris-table-row-a-background-color: #3a474b;
+    --idris-table-row-b-background-color: #4b585c;
+    --idris-table-border-color: #c0c0c0;
+    --idris-table-cell-padding: 10px;
+    --idris-ai-scrollbar-color: #c0c0c0;
+    --idirs-ai-scrollbar-background-color: #1d3939;
+
+    /* Grid Layout */
+    display: grid;
+    grid-template-columns: 3fr 2fr; /* 2 columns */
+    grid-template-rows: 1.5fr 17fr 1fr; /* 3 rows */
+    gap: var(--idris-component-padding);
+
+    height: 100%;
+}
+
+.rounded-component {
+    background-color: var(--idris-component-background-color);
+    border-radius: var(--idris-border-radius);
+    border: var(--idris-border);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    grid-column: 1 / -1; /* Span the entire first row */
+
+    /* Horizontally & Vertically center the text */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 15px;
+    border-radius: var(--idris-border-radius);
+    background-color: var(--idris-component-background-color);
+    color: var(--idris-brand-color);
+    border: var(--idris-border);
+    margin-top: var(--idris-header-margin);
+    margin-right: var(--idris-header-margin);
+    margin-left: var(--idris-header-margin);
+    margin-bottom: unset; /* Remove default margin, none */
+    font-size: 24px;
+    font-weight: 600;
+    transition: background-color 0.3s ease; /* Smooth transition when toggling */
+    /* We use a CSS variable for the animation duration, with a default fallback */
+    --flow-speed: 1.5s;
+}
+
+/*.header::before {*/
+/*    content: '';*/
+/*    position: absolute;*/
+/*    top: 0;*/
+/*    left: 0;*/
+/*    width: 100%;*/
+/*    height: 100%;*/
+/*    z-index: -1;*/
+/*    background: conic-gradient(*/
+/*            from var(--angle),*/
+/*            #00F7F3,*/
+/*            #3DB8FF,*/
+/*            #B580FF,*/
+/*            #00F7F3*/
+/*    );*/
+/*    opacity: 0;*/
+/*    animation: flow var(--flow-speed) linear infinite;*/
+/*    animation-play-state: paused; !* Start with animation paused *!*/
+/*    border-radius: inherit; !* This will match the parent's border radius *!*/
+/*}*/
+
+/** This 'active' class is toggled by JavaScript.
+ * When active, we make the container's background transparent to reveal
+ * the animated gradient pseudo-element behind it.
+ */
+.header.active {
+    background-color: transparent;
+}
+
+/* When active, the pseudo-element becomes visible */
+.header.active::before {
+    opacity: 1;
+    animation-play-state: running; /* Run animation when active */
+}
+
+.map-container {
+    grid-column: 1 / 2;
+    grid-row-start: 2;
+    padding: 2px;
+
+    /* If Map is on left side, use margin-left */
+    margin-left: var(--idris-component-padding);
+
+    /* If Map is on right side, use margin-right */
+    /* margin-right: var(--idris-component-padding); */
+
+    canvas {
+        border-radius: var(--idris-border-radius);
+    }
+}
+
+.header-logo {
+    height: 30px; /* Adjust height as needed */
+    margin-right: 10px; /* Space between logo and text */
+    vertical-align: middle;
+}
+
+#chatMap {
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.chat-container {
+    grid-column: 2 / -1;
+    grid-row-start: 2;
+
+    /* If Chat is on right side, use margin-right */
+    margin-right: var(--idris-component-padding);
+
+    /* If Chat is on left side, use margin-left */
+    /* margin-left: var(--idris-component-padding); */
+
+    overflow: auto;
+}
+
+.chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.message {
+    max-width: 90%;
+    margin: 10px 0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    position: relative;
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.inner-message-container {
+    overflow: hidden;
+    border: 1px solid var(--idris-message-ai-background-color);
+    border-radius: var(--idris-border-radius);
+}
+
+.inner-message {
+    max-height: 500px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--idris-ai-scrollbar-color) var(--idirs-ai-scrollbar-background-color);
+}
+
+.user-message {
+    background-color: var(--idris-message-user-background-color);
+    color: #fff;
+    margin-left: auto;
+    text-align: right;
+    border-bottom-right-radius: 0;
+    overflow: hidden;
+}
+
+.ai-message {
+    background-color: var(--idris-message-ai-background-color);
+    color: #fff;
+    margin-right: auto;
+    text-align: left;
+    border-bottom-left-radius: 0;
+}
+
+.debug-message {
+    background-color: var(--idris-message-debug-background-color);
+    color: #fff;
+    margin-right: auto;
+    text-align: left;
+    border-top-left-radius: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.message::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.user-message::after {
+    right: -10px;
+    border-width: 10px 0 0 10px;
+    border-color: transparent transparent transparent var(--idris-message-user-background-color);
+}
+
+.ai-message::after {
+    left: -10px;
+    border-width: 10px 10px 0 0;
+    border-color: transparent var(--idris-message-ai-background-color) transparent transparent;
+}
+
+.debug-message::after {
+    left: -10px;
+    border-width: 10px 10px 0 0;
+    border-color: transparent var(--idris-message-debug-background-color) transparent transparent;
+}
+
+.input-container {
+    grid-column: 1 / -1; /* Span the entire last row */
+
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 2rem;
+    background-color: #0b1621;
+
+    /* If you choose for the input to be one-sided, padding should only apply to the same side. */
+    /* If input spans the whole row, then pad both sides */
+    padding-left: var(--idris-component-padding);
+    padding-right: var(--idris-component-padding);
+
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-radius: var(--idris-border-radius);
+    border: var(--idris-border);
+    margin-bottom: var(--idris-header-margin);
+    margin-right: var(--idris-header-margin);
+    margin-left: var(--idris-header-margin);
+    /* MGR margin-top: none;*/
+    margin-top: unset;
+}
+
+#chatInput {
+    grid-row-start: 1;
+    width: 100%;
+    line-height: 2rem;
+    font-size: 1.1em;
+    background-color: var(--idris-component-background-color);
+    border: none;
+    padding: 0 15px;
+    color: #fff;
+    border-radius: var(--idris-border-radius);
+}
+
+#chatInput:focus {
+    /* border: none; */
+    outline: 1px solid #00a0ff;
+}
+
+/* Icons & Animated Symbols */
+.loading-response {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='18' cy='12' r='0' fill='%23000'%3E%3Canimate attributeName='r' begin='.67' calcMode='spline' dur='1.5s' keySplines='0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8' repeatCount='indefinite' values='0;2;0;0'/%3E%3C/circle%3E%3Ccircle cx='12' cy='12' r='0' fill='%23000'%3E%3Canimate attributeName='r' begin='.33' calcMode='spline' dur='1.5s' keySplines='0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8' repeatCount='indefinite' values='0;2;0;0'/%3E%3C/circle%3E%3Ccircle cx='6' cy='12' r='0' fill='%23000'%3E%3Canimate attributeName='r' begin='0' calcMode='spline' dur='1.5s' keySplines='0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8' repeatCount='indefinite' values='0;2;0;0'/%3E%3C/circle%3E%3C/svg%3E");
+    background-color: currentColor;
+    -webkit-mask-image: var(--svg);
+    mask-image: var(--svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+.input-speech-container {
+    grid-row-start: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background-color: var(--idris-component-background-color);
+    width: 30px;
+    height: 30px;
+
+    cursor: pointer;
+
+    transition: border-width 0.1s ease-in-out;
+    border-style: dashed;
+    border-color: var(--idris-brand-color);
+}
+
+.speechRecognitionActive {
+    border-width: 1px !important;
+    animation: spin 2s linear infinite;
+
+    #speechIcon {
+        opacity: 1;
+        animation: spin 2s linear infinite;
+        animation-direction: reverse !important;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg); /* Start rotation at 0 degrees */
+    }
+    100% {
+        transform: rotate(360deg); /* End rotation at 360 degrees (full circle) */
+    }
+}
+
+.speechRecognitionInactive {
+    #speechIcon {
+        opacity: 0.7;
+    }
+}
+
+.input-speech-container:hover {
+    border-width: 1px;
+
+    #speechIcon {
+        opacity: 1;
+    }
+}
+
+.input-speech-container:not(:hover) {
+    border-width: 0;
+}
+
+#speechIcon {
+    background-image: url('data:image/svg+xml, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5.5v6a4.5 4.5 0 0 0 9 0v-6a4.5 4.5 0 0 0-9 0zm8 0v6a3.5 3.5 0 0 1-7 0v-6a3.5 3.5 0 0 1 7 0zm4 5.5h1v.5a8.504 8.504 0 0 1-8 8.475V22h5v1H6v-1h5v-2.025A8.504 8.504 0 0 1 3 11.5V11h1v.536a7.5 7.5 0 1 0 15 0z" fill="white"/></svg>');
+    background-repeat: no-repeat;
+    width: 24px;
+    height: 24px;
+}
+
+.input-icon-container {
+    grid-row-start: 1;
+    padding-top: 3px;
+    cursor: pointer;
+    opacity: 0.5;
+    width: 24px;
+    height: 24px;
+    background-image: url('data:image/svg+xml, <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" ><path d="M2.996 12.5l-1.157 8.821 20.95-8.821-20.95-8.821zm16.028-.5H3.939l-.882-6.724zM3.939 13h15.085L3.057 19.724z" fill="none" stroke="%23BFBFBF" /></svg>');
+    background-repeat: no-repeat;
+}
+
+.input-icon-container:hover {
+    opacity: 1;
+}
+
+.styled-table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+    table-layout: auto;
+    margin: 2px;
+    color: var(--idris-table-text-color);
+}
+
+.styled-table th {
+    background-color: var(--idris-table-header-background-color);
+    color: var(--idris-table-header-text-color);
+}
+
+.styled-table tbody tr:nth-child(odd) {
+    background-color: var(--idris-table-row-a-background-color);
+}
+
+.styled-table tbody tr:nth-child(even) {
+    background-color: var(--idris-table-row-b-background-color);
+}
+
+.styled-table,
+.styled-table th,
+.styled-table td {
+    border: 1px solid var(--idris-table-border-color);
+    padding: var(--idris-table-cell-padding);
+}
+
+.styled-table th {
+    text-transform: capitalize;
+    text-align: center;
+}

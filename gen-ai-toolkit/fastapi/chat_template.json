@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "name": "chat_router",
+      "cls_path": "gait.ChatRouter",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_agent",
+      "cls_path": "gait.ChatAgent",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_emb0",
+      "cls_path": "gait.ChatEmb0",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_emb1",
+      "cls_path": "gait.ChatEmb1",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_emb2",
+      "cls_path": "gait.ChatEmb2",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_llm0",
+      "cls_path": "gait.ChatLLM0",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_llm1",
+      "cls_path": "gait.ChatLLM1",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_llm2",
+      "cls_path": "gait.ChatLLM2",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_layer_where",
+      "cls_path": "gait.ChatLayerWhere",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "summ_arcpy",
+      "cls_path": "gait.SummStatArcpy",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "summ_summ",
+      "cls_path": "gait.SummStatSumm",
+      "param": {},
+      "whl_path": null
+    },
+    {
+      "name": "chat_end",
+      "cls_path": "gait.ChatEnd",
+      "param": {},
+      "whl_path": null
+    }
+  ],
+  "edges": [
+    {
+      "orig": "chat_router",
+      "dest": "chat_agent",
+      "action": null
+    },
+    {
+      "orig": "chat_agent",
+      "dest": "chat_end",
+      "action": null
+    },
+    {
+      "orig": "chat_router",
+      "dest": "chat_emb0",
+      "action": "fel"
+    },
+    {
+      "orig": "chat_emb0",
+      "dest": "chat_llm0",
+      "action": null
+    },
+    {
+      "orig": "chat_llm0",
+      "dest": "chat_agent",
+      "action": null
+    },
+    {
+      "orig": "chat_llm0",
+      "dest": "chat_emb1",
+      "action": "fel1"
+    },
+    {
+      "orig": "chat_llm0",
+      "dest": "chat_emb2",
+      "action": "fel2"
+    },
+    {
+      "orig": "chat_emb1",
+      "dest": "chat_llm1",
+      "action": null
+    },
+    {
+      "orig": "chat_emb2",
+      "dest": "chat_llm2",
+      "action": null
+    },
+    {
+      "orig": "chat_llm1",
+      "dest": "chat_layer_where",
+      "action": null
+    },
+    {
+      "orig": "chat_llm2",
+      "dest": "chat_layer_where",
+      "action": null
+    },
+    {
+      "orig": "chat_layer_where",
+      "dest": "chat_end",
+      "action": null
+    },
+    {
+      "orig": "summ_arcpy",
+      "dest": "summ_summ",
+      "action": null
+    },
+    {
+      "orig": "summ_summ",
+      "dest": "chat_end",
+      "action": null
+    }
+  ],
+  "param": {
+    "layers_path": "PATH_TO_LAYERS_JSON",
+    "skills_path": "PATH_TO_SKILLS_DIRECTORY",
+    "routes_path": "PATH_TO_ROUTES_JSON",
+    "llm_model": "azure/gpt-4.1",
+    "emb_model": "PATH_TO_EMBEDDING_MODEL"
+  },
+  "start": "chat_router"
+}

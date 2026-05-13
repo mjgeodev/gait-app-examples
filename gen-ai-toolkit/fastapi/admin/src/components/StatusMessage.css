@@ -1,0 +1,47 @@
+.info-box {
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-size: 1.05em;
+  font-weight: 500;
+  box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.12);
+  transition: background 0.3s, color 0.3s;
+  outline: none;
+  background: linear-gradient(90deg, #23293a 0%, #1e283c 100%);
+  color: #7ee8fa;
+  border: 1.5px solid #7ee8fa;
+  position: relative;
+  margin-top: 1rem;
+}
+
+.info-box.success {
+  background: linear-gradient(90deg, #3c8761 0%, #1f7c51 100%) !important;
+  color: whitesmoke !important;
+  margin: 1rem 0;
+}
+
+.info-box.error {
+  background: linear-gradient(90deg, #eec0c6 0%, #ff6b6b 100%) !important;
+  color: #181c24 !important;
+  border-color: #ff6b6b !important;
+}
+
+.info-close {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.2em;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-message {
+  display: block;
+  padding-right: 2rem;
+}

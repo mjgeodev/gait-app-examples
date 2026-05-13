@@ -1,0 +1,77 @@
+site_name: Generative AI Toolkit
+nav:
+  - What is GAIT?: index.md
+  - System Requirements: system.md
+  - Installation: installation.md
+  - Setup: 
+    - setup/index.md
+    - Python: setup/python.md 
+    - ArcGIS Pro: 
+      - setup/arcgispro/index.md
+      - Quickstart: setup/arcgispro/quickstart.md
+      - GAITAdmin Reference: setup/arcgispro/gaitadmin.md
+    - FastAPI:
+      - setup/fastapi/index.md
+      - Quickstart: setup/fastapi/quickstart.md
+      - React: setup/fastapi/react.md
+      - Experience Builder: setup/fastapi/exb.md
+      - Deployment: 
+          - setup/fastapi/deployment/index.md
+          - Azure: setup/fastapi/deployment/azure.md 
+          - AWS: setup/fastapi/deployment/aws.md
+    - License Authentication:
+      - setup/license-authentication/index.md
+      - Local file: setup/license-authentication/local.md
+      - GCP: setup/license-authentication/gcp.md
+      - AWS: setup/license-authentication/aws.md
+      - Azure: setup/license-authentication/azure.md
+  - Sample Notebooks:
+    - notebooks/index.md
+    - Simple Agent: notebooks/AgentWithDialog.ipynb
+    - Geocoding: notebooks/Geocoding.ipynb
+    - Summary Statistics: notebooks/SummStat1.ipynb
+  - Concepts: 
+    - concepts/index.md
+  - API Reference: api.md
+  - GAIT In Action: action.md
+  - FAQ: faq.md 
+  - Appendix: appendix.md
+theme:
+  name: material
+  features:
+    - search.suggest
+    - search.highlight
+    - search.tabs.link
+    - toc.follow
+    - navigation.tracking
+    - navigation.indexes
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate          
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+    - media: "(prefers-color-scheme: light)"
+      scheme: default        
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+  favicon: assets/favicon.ico
+  logo: assets/esri-logo.png
+markdown_extensions:
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.superfences
+plugins:
+    - mkdocs-jupyter:
+          ignore_h1_titles: True
+    - search

@@ -1,0 +1,203 @@
+[project]
+name = "gen-ai-toolkit"
+description = "Generative AI Toolkit"
+# Hatchling will dynamically set the project version by reading
+# the value of __version__ in the src/gait/__init__.py file.
+dynamic = ["version"]
+requires-python = ">=3.11.9,<=3.13.7"
+readme = "README.md"
+
+authors = [
+    { name = "mraad", email = "mraad@esri.com" },
+    { name = "leviremi", email = "lremington@esri.com" },
+    { name = "drewscatterday", email = "dscatterday@esri.com" },
+    { name = "mgayheart1", email = "mgayheart@esri.com" },
+    { name = "mhogeweg", email = "mhogeweg@esri.com" },
+    { name = "guillochon", email = "jguillochon@esri.com" },
+    { name = "justinhchae", email = "jchae@esri.com" },
+    { name = "kyunam", email = "kyunam_kim@esri.com" },
+    { name = "ralouta", email = "RAlouta@esri.com" },
+    { name = "tammymccracken-gt", email = "tmccracken@esri.com" },
+    { name = "edh5623", email = "ehowes@esri.com" },
+    { name = "jhenderson33", email = "jhenderson@esri.com" }
+]
+
+dependencies = [
+    "litellm==1.83.0",
+    "openai>=1.99.9",
+    "sqlglot>=26.0.0",
+    "transformers>=4.41.0,<6.0.0",
+    "huggingface-hub[hf_xet]>=0.32.2",
+    "mcp>=1.9.4, <2.0",
+    "typer>=0.16.0, <1.0",
+    "numpy>=1.26.4; sys_platform != 'win32'",
+    "pandas>=2.3.2; sys_platform != 'win32'",
+    "cryptography>=46.0.7; sys_platform != 'win32'",
+    "sqlalchemy>=2.0.32; sys_platform != 'win32'",
+    "pystache>=0.6.8",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/EsriPS/gen-ai-toolkit"
+"Bug Tracker" = "https://github.com/EsriPS/gen-ai-toolkit/issues"
+
+[project.scripts]
+gait-token = "gait.token:main"
+gait-token-sim = "gait.token_sim:main"
+gait-agent = "gait.agent:main"
+gait-migrate = "gait.scripts.migrate:main"
+gait-package = "gait.scripts.package:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/gait/__version__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gait"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+# Activated only when GAIT_BUILD_BINARY=1 is set.
+# Compiles src/gait with Nuitka and produces a platform-specific wheel.
+path = "hatch_build.py"
+
+[project.optional-dependencies]
+jupyter = [
+    "black",
+    "faker",
+    "ipywidgets",
+    "isort",
+    "jupyter",
+    "jupyterlab-code-formatter",
+    "jupyterlab>=4.5.2",
+    # "jupyterlab-lsp",
+    # "python-lsp-server[all]",
+    # "jupyterlab_nvdashboard",
+    "loguru",
+    "rich",
+    "scikit-learn",
+    "seaborn",
+    "shapely",
+]
+arcgis35 = [
+    # Make sure to stay in sync with the version in ArcGIS Pro 35.
+    "anyio==4.6.2",
+    "fsspec>=2025.1.0",
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "pathspec<0.12.0",
+    "pyarrow==16.1.0",
+    "pydantic==2.10.6",
+    "pyproj==3.7.1",
+    "pytz==2025.1",
+    "sympy==1.12",
+    "tomli==2.0.1",
+    "cryptography==43.0.1",
+    "sqlalchemy==2.0.32",
+    "torch==2.4.1",
+    "torchvision==0.19.1",
+    "sentence-transformers==3.3.0",
+]
+arcgis36 = [
+    # Make sure to stay in sync with the version in ArcGIS Pro 36.
+    "anyio==4.7.0",
+    "fsspec==2025.7.0",
+    "numpy==2.2.0",
+    "pandas==2.3.0",
+    "pathspec>=0.9.0",
+    "pyarrow==20.0.0",
+    "pydantic==2.11.7",
+    "pyproj==3.7.2",
+    "pytz==2025.1",
+    "sympy==1.14.0",
+    "tomli==2.2.1",
+    "cryptography>=46.0.1",
+    "sqlalchemy==2.0.43",
+    "torch==2.9.1",
+    "torchvision==0.24.1",
+    "sentence-transformers==5.2.0",
+]
+mac-linux = [
+    "torch>2.8; sys_platform != 'win32'",
+    "torchvision>0.22.1; sys_platform != 'win32'",
+    "accelerate>=1.6.0",
+    "sentence-transformers>=5.1.0",
+]
+fastapi = [
+    "fastapi>=0.115.9",
+    "fastapi-cli>=0.0.5",
+    # "fastapi-mcp>=0.3.4",
+    "python-multipart",
+    "python-dotenv",
+    "orjson",
+    "itsdangerous",
+    "aiosqlite",
+]
+s3fs = [
+    "fsspec>=2025.1.0",
+    "boto3>=1.39.4",
+    "s3fs>=2025.5.1",
+]
+gcsfs = [
+    "fsspec>=2025.1.0",
+    "gcsfs>=2025.5.1",
+]
+adlfs = [
+    "fsspec>=2025.1.0",
+    "adlfs>=2024.12.0",
+]
+felfs = [
+    "fsspec>=2025.1.0",
+    "boto3>=1.39.4",
+    "s3fs>=2025.5.1",
+    "adlfs>=2024.12.0",
+    "gcsfs>=2025.5.1",
+]
+chroma = [
+    "chromadb>=1.0.4",
+]
+duckdb = [
+    "duckdb>=1.3.1",
+    "geopandas==1.1.2",
+]
+
+postgres = [
+    "psycopg2-binary",
+    "asyncpg",
+    "greenlet",
+]
+redis = [
+    "redis-om"
+]
+dev = [
+    "black>=25.1.0",
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.1.0",
+]
+dspy = [
+    "dspy>=3.0.0",
+    "pandas>=1.5.0",
+    "numpy>=1.21.0",
+    "tqdm>=4.64.0",
+]
+langfuse-litellm = [
+    "langfuse>=2.59.7,<3.0.0",
+]
+langfuse-operator = [
+    "langfuse>=3.3.2",
+]
+# https://pytorch.org/get-started/locally/
+cuda128 = [
+    "torch>=2.8.0",
+    "torchvision>=0.23.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["fastapi"]
+asyncio_mode = "strict"
+
+[tool.black]
+line-length = 120
+target-version = ["py313"]

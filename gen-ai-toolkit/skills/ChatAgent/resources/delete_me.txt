@@ -1,0 +1,1 @@
+A placeholder of resources associated with this agent that could be used for example in a RAG preprocess.

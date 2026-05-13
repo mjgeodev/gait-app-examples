@@ -1,0 +1,94 @@
+{
+  "header": {
+    "buttons": {
+      "toggle3D": "3D Toggle",
+      "clearAll": "Clear All",
+      "share": "Share",
+      "settings": "Settings",
+      "signOut": "Sign Out"
+    },
+    "logo": {
+      "alt": "GenAI Toolkit Logo"
+    }
+  },
+  "promptBar": {
+    "placeholder": "Ask a question...",
+    "thinking": "Thinking...",
+    "ariaLabel": {
+      "loading": "Loading",
+      "voiceInput": "Start voice input"
+    }
+  },
+  "share": {
+    "placeholder": "Recipient's email",
+    "button": "Share"
+  },
+  "settings": {
+    "title": "Settings",
+    "knowledgeBase": "Knowledge Base",
+    "selectKB": "-- Select Knowledge Base --",
+    "graph": "Graph",
+    "selectGraph": "-- Select Graph --",
+    "legacyMode": "Connected to server without knowledge base support.",
+    "kbLoading": "Loading knowledge bases…",
+    "kbError": "Unable to load knowledge bases: {{detail}}"
+  },
+  "login": {
+    "loading": "Loading...",
+    "initializing": "Initializing authentication...",
+    "title": "GenAI Toolkit",
+    "subtitle": "Sign in to access",
+    "signInButton": "Sign in with ArcGIS",
+    "signInVia": "Sign in via {{portal}}",
+    "noPortals": "No ArcGIS portals configured. Check your config.json.",
+    "info": "You need an ArcGIS account to access this application."
+  },
+  "card": {
+    "headers": {
+      "dataTable": "Data Table",
+      "text": "Text",
+      "error": "Error",
+      "noFeatures": "0 Features Returned"
+    },
+    "messages": {
+      "noFeatures": "No features match the criteria",
+      "error": "An error occurred while rendering the response: {{error}}"
+    },
+    "actions": {
+      "addToMap": "add to map",
+      "expand": "Expand card",
+      "copy": "Copy to clipboard",
+      "changeColor": "Change symbology color"
+    }
+  },
+  "dialog": {
+    "close": "Close dialog"
+  },
+  "map": {
+    "defaultLayerTitle": "GenAI Toolkit Layer"
+  },
+  "errors": {
+    "fetchGenAI": "Error fetching GenAI response:",
+    "renderResponse": "Error rendering response:",
+    "processingRequest": "Error processing request:",
+    "graphRequired": "Please select a graph before sending a prompt.",
+    "navigatePoint": "Error navigating to point:",
+    "navigateExtent": "Error navigating to extent:",
+    "queryExtent": "Error querying extent:",
+    "renderGeoJSON": "Error rendering GeoJSON to map:",
+    "configProvider": "useConfig must be used within a ConfigProvider",
+    "configContext": "useConfigContext must be used within a ConfigProvider",
+    "authProvider": "useAuth must be used within an AuthProvider",
+    "metaProvider": "useMeta must be used within a MetaProvider"
+  },
+  "auth": {
+    "profileLoadFailed": "Failed to load user profile.",
+    "groupDenied": "Access denied. You must be a member of the authorized group to access this application.",
+    "initFailed": "Failed to initialize authentication.",
+    "configRequired": "ArcGIS authentication is not configured.",
+    "signInFailed": "Failed to sign in. Please try again."
+  },
+  "console": {
+    "browserNotSupported": "This browser does not support the Web Speech API. Hiding the microphone button"
+  }
+}

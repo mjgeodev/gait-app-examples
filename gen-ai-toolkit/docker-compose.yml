@@ -1,0 +1,28 @@
+name: gen-ai-services
+services:
+  redis:
+    image: redis
+    container_name: gait-redis
+    restart: unless-stopped
+    volumes:
+      - redis:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: redis-server --appendonly yes
+
+  postgres:
+    image: postgres:latest
+    container_name: gait-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gait
+      POSTGRES_USER: gait
+      POSTGRES_PASSWORD: gait
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg:/var/lib/postgresql/data
+
+volumes:
+  redis:
+  pg:
