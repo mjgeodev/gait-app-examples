@@ -6,7 +6,7 @@ keywords: climate outlook, 6-10 day, 8-14 day, above normal, below normal, month
 
 # Climate Outlooks (CPC)
 
-## When to use
+## When to use, including but not limited to:
 - User asks "will it be warmer/cooler than normal this week/month?"
 - User asks about 6-10 day or 8-14 day temperature/precipitation outlook
 - User asks about monthly or seasonal climate forecast
